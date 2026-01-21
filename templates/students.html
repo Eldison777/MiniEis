@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card card-soft">
+      <div class="card-body">
+        <h5 class="mb-3">Add Student</h5>
+        <form method="post">
+          <div class="mb-2">
+            <label class="form-label">Student ID</label>
+            <input class="form-control" name="student_id" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">First Name</label>
+            <input class="form-control" name="first_name" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" name="last_name" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Date of Birth</label>
+            <input type="date" class="form-control" name="date_of_birth" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Gender</label>
+            <select class="form-select" name="gender" required>
+              <option value="M">M</option>
+              <option value="F">F</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input class="form-control" name="email" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Phone</label>
+            <input class="form-control" name="phone">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">City</label>
+            <input class="form-control" name="city">
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Street</label>
+            <input class="form-control" name="street">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Enrollment Date</label>
+            <input type="date" class="form-control" name="enrollment_date">
+          </div>
+          <button class="btn btn-primary w-100">Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card card-soft">
+      <div class="card-body">
+        <h5 class="mb-3">Students</h5>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>City</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in students %}
+              <tr>
+                <td>{{ s.student_id }}</td>
+                <td>{{ s.first_name }} {{ s.last_name }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.city }}</td>
+                <td class="text-end">
+                  <form method="post" action="{{ url_for('delete_student', student_id=s.student_id) }}">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

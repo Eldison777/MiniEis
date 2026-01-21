@@ -1,0 +1,10 @@
+body { background: #f6f7fb; }
+
+.card-soft {
+  border: 1px solid rgba(0,0,0,.06);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.05);
+}
+
+.navbar { box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.table { margin-bottom: 0; }

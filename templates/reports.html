@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card card-soft">
+  <div class="card-body">
+    <h5 class="mb-3">Managerial Reports (20 Queries)</h5>
+
+    <form method="post" class="row g-2 align-items-end">
+      <div class="col-md-8">
+        <label class="form-label">Select report</label>
+        <select class="form-select" name="report_name" required>
+          {% for name in report_names %}
+            <option value="{{ name }}" {% if selected==name %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <button class="btn btn-primary w-100">Run</button>
+      </div>
+    </form>
+
+    {% if selected %}
+      <hr>
+      <div class="small text-muted mb-2"><b>SQL:</b> {{ sql_used }}</div>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-striped">
+          <thead>
+            <tr>
+              {% for c in columns %}
+                <th>{{ c }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+              <tr>
+                {% for c in columns %}
+                  <td>{{ r[c] }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

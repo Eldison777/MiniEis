@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card card-soft">
+      <div class="card-body">
+        <div class="text-muted">Students</div>
+        <div class="display-6 fw-semibold">{{ stats.students }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card card-soft">
+      <div class="card-body">
+        <div class="text-muted">Courses</div>
+        <div class="display-6 fw-semibold">{{ stats.courses }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card card-soft">
+      <div class="card-body">
+        <div class="text-muted">Enrollments</div>
+        <div class="display-6 fw-semibold">{{ stats.enrollments }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-2">
+  <div class="col-md-6">
+    <div class="card card-soft">
+      <div class="card-body">
+        <div class="text-muted">Average Grade</div>
+        <div class="display-6 fw-semibold">{{ avg }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <div class="card card-soft">
+    <div class="card-body">
+      <h5 class="mb-3">Top 5 Students by Average Grade</h5>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Avg Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in top %}
+            <tr>
+              <td>{{ s.student_id }}</td>
+              <td>{{ s.student_name }}</td>
+              <td>{{ s.avg_grade }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <div class="card card-soft">
+    <div class="card-body">
+      <h5 class="mb-2">Project Focus</h5>
+      <ul class="mb-0">
+        <li>Database design in 3NF + constraints for integrity</li>
+        <li>Indexes added for speed improvement</li>
+        <li>Managerial queries (20) available in Reports</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

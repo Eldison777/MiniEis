@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card card-soft">
+      <div class="card-body">
+        <h5 class="mb-3">Add Enrollment</h5>
+        <form method="post">
+          <div class="mb-2">
+            <label class="form-label">Enrollment ID</label>
+            <input class="form-control" name="enrollment_id" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Student</label>
+            <select class="form-select" name="student_id" required>
+              {% for s in students_list %}
+              <option value="{{ s.student_id }}">{{ s.student_id }} - {{ s.first_name }} {{ s.last_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Section (Course + Instructor + Room)</label>
+            <select class="form-select" name="section_id" required>
+              {% for s in sections_list %}
+              <option value="{{ s.section_id }}">{{ s.label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Semester</label>
+            <input type="number" class="form-control" name="semester" min="1" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Grade (0-100)</label>
+            <input type="number" class="form-control" name="grade" min="0" max="100" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Attendance (0-100)</label>
+            <input type="number" class="form-control" name="attendance" min="0" max="100" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Enrollment Date</label>
+            <input type="date" class="form-control" name="enrollment_date" required>
+          </div>
+          <button class="btn btn-warning w-100">Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card card-soft">
+      <div class="card-body">
+        <h5 class="mb-3">Enrollments</h5>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle">
+            <thead>
+              <tr>
+                <th>ID</th><th>Student</th><th>Course</th><th>Instructor</th><th>Room</th><th>Grade</th><th>Att.</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for e in enrollments %}
+              <tr>
+                <td>{{ e.enrollment_id }}</td>
+                <td>{{ e.student_id }} - {{ e.student_name }}</td>
+                <td>{{ e.course_id }}</td>
+                <td>{{ e.instructor_name }}</td>
+                <td>{{ e.classroom_id }} ({{ e.section_type }})</td>
+                <td>{{ e.grade }}</td>
+                <td>{{ e.attendance }}%</td>
+                <td class="text-end">
+                  <form method="post" action="{{ url_for('delete_enrollment', enrollment_id=e.enrollment_id) }}">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
